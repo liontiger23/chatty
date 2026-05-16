@@ -10,12 +10,14 @@ plugins {
 compileJava.options.encoding = 'UTF-8'
 compileTestJava.options.encoding = 'UTF-8'
 
-sourceCompatibility = 1.8
+java.sourceCompatibility = JavaVersion.VERSION_18
 
 // Tells Netbeans what the main class is
 ext.mainClass = 'chatty.Chatty'
 
-archivesBaseName = 'Chatty'
+base {
+  archivesName = 'Chatty'
+}
 
 repositories {
     mavenCentral()
@@ -97,14 +99,14 @@ def releasesDir = new File(buildDir, 'releases')
 task allPlatformsZip(type: Zip, group: 'build') {
     dependsOn shadowJar
 
-    from tasks.shadowJar.archivePath
+    from tasks.shadowJar.archiveFile
     from ('assets') {
         exclude 'lib'
         exclude 'linux'
     }
 
     destinationDirectory = releasesDir
-    archiveFileName = "${archivesBaseName}_${project.version}.zip"
+    archiveFileName = "${base.archivesName.get()}_${project.version}.zip"
 }
 
 // Builds all the release zips
@@ -229,7 +231,7 @@ task windowsZip(type: Zip, group: 'build') {
     from 'assets-bundle/readme-bundle.txt'
 
     destinationDirectory = releasesDir
-    archiveFileName = "${archivesBaseName}_${project.version}_win_standalone${standaloneSuffix}.zip"
+    archiveFileName = "${base.archivesName.get()}_${project.version}_win_standalone${standaloneSuffix}.zip"
 }
 
 task releaseWindows(group: 'build') {
